@@ -1090,7 +1090,7 @@ $('#allcBtn').addEventListener('click', () => { const m = $('#mega'); m.hidden =
 window.addEventListener('hashchange', () => { listState = { sort: 'pre', shown: 20 }; closeMega(); $('#sug').hidden = true; if (ov === 'menu') closeOv(); route(); if (location.hash === '#zara-bubble' || location.hash === '#klub') { const z = document.getElementById(location.hash.slice(1)); if (z) z.scrollIntoView({ behavior: 'smooth' }); } else scrollTo(0, 0); });
 
 // ---------- boot ----------
-fetch('katalog.json?v=20261223', { cache: 'no-cache' }).then((r) => r.json()).then((k) => {
+fetch('katalog.json?v=20261223-2', { cache: 'no-cache' }).then((r) => r.json()).then((k) => {
   K = k; K.forEach((p) => { byId[p.id] = p; });
   Object.keys(CN).forEach((c) => { if (!countIn([c])) delete CN[c]; });
   for (let i = GR.length - 1; i >= 0; i--) { GR[i].cats = GR[i].cats.filter((c) => CN[c]); if (!GR[i].cats.length) GR.splice(i, 1); }
