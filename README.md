@@ -2,7 +2,7 @@
 
 Web shop za bellorahome.com (Cloudflare Pages).
 
-- `public/` — sve što vide kupci: `index.html` (naslovna, kategorije, lista proizvoda, korpa i naplata), `admin.html` (pregled narudžbi), `katalog.json` (218 proizvoda), slike u `img/` i `p/`.
+- `public/` — sve što vide kupci: `index.html` (naslovna, kategorije, lista proizvoda, korpa i naplata), `admin.html` (pregled narudžbi), `katalog.json` (proizvodi, usklađeni sa ProCall CRM-om), slike u `img/` i `p/`.
 - `functions/` — serverski dio:
   - `api/order.js` prima narudžbu, računa cijene iz `_lib/products.js` i sprema je u KV bazu `ORDERS`.
   - `api/admin/[[path]].js` daje narudžbe admin panelu i mijenja status/bilješku.

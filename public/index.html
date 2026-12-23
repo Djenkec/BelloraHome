@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BelloraHome — Dom koji te čeka</title>
-<meta name="description" content="BelloraHome: posteljina, jastuci, jorgani, deke, posuđe, kućanski aparati i sve za dom. Plaćanje pouzećem, dostava u cijeloj BiH.">
+<meta name="description" content="BelloraHome: posteljina, jastuci, deke, posuđe, kućanski aparati i sve za dom. Plaćanje pouzećem, dostava u cijeloj BiH.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -542,7 +542,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
     <div class="srch" id="srch">
       <form id="srchF" role="search">
         <label for="q" class="sr">Pretraži proizvode</label>
-        <input id="q" type="search" placeholder="Šta tražiš? Npr. jastuk, šerpa, mop…" autocomplete="off">
+        <input id="q" type="search" placeholder="Šta tražiš? Npr. jastuk, deka, mop…" autocomplete="off">
         <button type="submit" aria-label="Traži"><svg class="ic"><use href="#i-search"/></svg></button>
       </form>
       <div class="sug" id="sug" hidden></div>
@@ -592,23 +592,24 @@ button{cursor:pointer;background:none;border:0;padding:0}
 (() => {
 'use strict';
 // ---------- data ----------
-const CN = { jastuci: 'Jastuci', posteljina: 'Posteljina i jastučnice', jorgani: 'Jorgani i deke', carsafi: 'Čaršafi i plahte', prekrivaci: 'Prekrivači za sofu',
-  posudje: 'Šerpe, tave i posuđe', aparati: 'Mali kućanski aparati', pribor: 'Escajg, noževi i pribor', servis: 'Čaše, šolje i servisi',
-  kupatilo: 'Kupatilo', ciscenje: 'Čišćenje i domaćinstvo', razno: 'Pokloni i razno' };
-const SHORT = { jastuci: 'Jastuci', posteljina: 'Posteljina', jorgani: 'Jorgani i deke', carsafi: 'Čaršafi', prekrivaci: 'Prekrivači',
+// Kategorije bez proizvoda se same sakriju pri učitavanju kataloga (vidi boot).
+const CN = { jastuci: 'Jastuci', posteljina: 'Posteljina', jorgani: 'Deke', carsafi: 'Čaršafi', prekrivaci: 'Prekrivači za sofu',
+  posudje: 'Posuđe i kalupi', aparati: 'Mali kućanski aparati', pribor: 'Noževi i pribor', servis: 'Čaše, šolje i servisi',
+  kupatilo: 'Kupatilo', ciscenje: 'Čišćenje', razno: 'Pokloni i razno' };
+const SHORT = { jastuci: 'Jastuci', posteljina: 'Posteljina', jorgani: 'Deke', carsafi: 'Čaršafi', prekrivaci: 'Prekrivači',
   posudje: 'Posuđe', aparati: 'Kućanski aparati', pribor: 'Noževi i pribor', servis: 'Čaše i servisi', kupatilo: 'Kupatilo', ciscenje: 'Čišćenje', razno: 'Pokloni' };
 const GR = [
   { k: 'soba', name: 'Spavaća soba', cats: ['jastuci', 'posteljina', 'jorgani', 'carsafi', 'prekrivaci'] },
   { k: 'kuhinja', name: 'Kuhinja', cats: ['posudje', 'pribor', 'servis', 'aparati'] },
-  { k: 'dom', name: 'Kupatilo i čišćenje', cats: ['kupatilo', 'ciscenje'] },
+  { k: 'dom', name: 'Čišćenje i kupatilo', cats: ['kupatilo', 'ciscenje'] },
   { k: 'pokloni', name: 'Pokloni', cats: ['razno'] }
 ];
-const TILE = { jastuci: 'p/rj-009.webp?v=3', posteljina: 'p/rj-021.webp?v=3', jorgani: 'p/rj-016.webp?v=3', carsafi: 'p/rj-c40.webp?v=3', prekrivaci: 'p/pr-47-svbez.webp?v=3', posudje: 'p/kn-46.webp?v=3', aparati: 'p/kn-p187.webp?v=3',
-  pribor: 'p/kn-p175.webp?v=3', servis: 'p/kn-p164.webp?v=3', kupatilo: 'p/kn-p214.webp?v=3', ciscenje: 'p/kn-p208.webp?v=3', razno: 'p/kn-p216.webp?v=3' };
-const TOP = [219, 6, 46, 149, 28, 190, 164, 47, 5, 160, 198, 34, 175, 208, 15, 165, 217, 174, 211];
+const TILE = { jastuci: 'p/rj-004.webp?v=3', posteljina: 'p/rj-025.webp?v=3', jorgani: 'p/rj-047.webp?v=3', carsafi: 'p/rj-c40.webp?v=3', prekrivaci: 'p/pr-47-svbez.webp?v=3', posudje: 'p/kn-57.webp?v=3', aparati: 'p/kn-p194.webp?v=3',
+  pribor: 'p/kn-p175.webp?v=3', servis: 'p/kn-p164.webp?v=3', kupatilo: 'p/kn-p214.webp?v=3', ciscenje: 'p/kn-p210.webp?v=3', razno: 'p/kn-p217.webp?v=3' };
+const TOP = [219, 2, 210, 4, 175, 180, 163, 221, 223, 194, 220, 207]; // redoslijed po prodaji iz CRM-a, deka prva
 const FREE = 100, SHIP = 8, CLUB = 0.10;
 const SLIDES = [
-  { img: 'img/zb-fotelja.webp', pos: '65% 50%', big: true, eyb: '❄ Blagdanska ponuda', h: '<span class="hot">Vruće cijene</span><span class="nw">usred zime!</span>', p: 'Deke, jorgani i posteljina koji griju kao zagrljaj.', cta: 'Pogledaj ponudu', href: '#najtrazenije' },
+  { img: 'img/zb-fotelja.webp', pos: '65% 50%', big: true, eyb: '❄ Blagdanska ponuda', h: '<span class="hot">Vruće cijene</span><span class="nw">usred zime!</span>', p: 'Deke i posteljina koje griju kao zagrljaj.', cta: 'Pogledaj ponudu', href: '#najtrazenije' },
   { img: 'img/club-studio.webp', pos: '70% 40%', light: true, join: true, eyb: 'Bellora Club', h: 'Nagrađujemo <em>vjernost!</em>', p: 'Postani dio Bellora Cluba potpuno besplatno i ostvari trajni popust od 10% na sve.', cta: 'Učlani se besplatno', href: '#klub' }
 ];
 
@@ -627,6 +628,7 @@ const minP = (p) => Math.min.apply(null, p.v.map((v) => v.p));
 const multi = (p) => new Set(p.v.map((v) => v.p)).size > 1;
 const VL = (v) => [v.s, v.k].filter(Boolean).join(' · ') || 'Standard';
 const ic = (n, c) => '<svg class="ic' + (c ? ' ' + c : '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+const kolP = (n) => n + (n % 10 === 1 && n % 100 !== 11 ? ' proizvod' : ' proizvoda');
 const catOf = (c) => GR.find((g) => g.cats.indexOf(c) > -1);
 const countIn = (cats) => K.filter((p) => cats.indexOf(p.c) > -1).length;
 
@@ -657,7 +659,6 @@ function rail(id, items) {
 let slideI = 0, slideT = null;
 const LOGO = (document.querySelector('.logo') || { innerHTML: '' }).innerHTML;
 function home() {
-  const mop = byId[208];
   const top = TOP.map((i) => byId[i]).filter(Boolean);
   const pick = (cats, n) => K.filter((p) => cats.indexOf(p.c) > -1).slice(0, n || 12);
   let h = '<div class="wrap">';
@@ -686,19 +687,19 @@ function home() {
     [['zb-krevet', 'Na krevetu'], ['zb-kauc', 'Na kauču'], ['zb-fotelja', 'U fotelji'], ['zb-detalj', 'Izbliza']].map((x) => '<figure><img loading="lazy" src="img/' + x[0] + '.webp" alt="Deka ZARA BUBBLE: ' + x[1].toLowerCase() + '"><figcaption>' + x[1] + '</figcaption></figure>').join('') +
     '</div></section>';
   // categories
-  h += '<section class="sec"><div class="sh"><div><h2>Šta tražiš <em>danas?</em></h2><p>' + K.length + ' proizvoda u ' + Object.keys(CN).length + ' kategorija</p></div><a class="more" href="#sve">Svi proizvodi' + ic('r', 'ic-s') + '</a></div>' +
-    '<div class="cats">' + Object.keys(CN).map((c) => '<a class="cat" href="#k-' + c + '"><span class="im"><img loading="lazy" src="' + TILE[c] + '" alt=""></span><b>' + SHORT[c] + '</b><span>' + countIn([c]) + ' proizvoda</span></a>').join('') + '</div></section>';
+  h += '<section class="sec"><div class="sh"><div><h2>Šta tražiš <em>danas?</em></h2><p>' + kolP(K.length) + ' za tvoj dom</p></div><a class="more" href="#sve">Svi proizvodi' + ic('r', 'ic-s') + '</a></div>' +
+    '<div class="cats">' + Object.keys(CN).map((c) => '<a class="cat" href="#k-' + c + '"><span class="im"><img loading="lazy" src="' + TILE[c] + '" alt=""></span><b>' + SHORT[c] + '</b><span>' + kolP(countIn([c])) + '</span></a>').join('') + '</div></section>';
   // top band
   h += '<section class="band"><div class="sh"><div><span class="eyb">★ Najprodavanije</span><h2>Najtraženije <em>ovog mjeseca</em></h2><p>Ono što kupci najčešće stavljaju u korpu.</p></div><a class="more" style="color:#f2b38f" href="#najtrazenije">Pogledaj sve' + ic('r', 'ic-s') + '</a></div>' + rail('r-top', top) + '</section>';
   // rows
-  h += '<section class="sec"><div class="sh"><div><h2>Za tvoju <em>spavaću sobu</em></h2><p>Jastuci, posteljina, jorgani i deke.</p></div><a class="more" href="#g-soba">Pogledaj sve (' + countIn(GR[0].cats) + ')' + ic('r', 'ic-s') + '</a></div>' + rail('r-soba', pick(GR[0].cats.slice(0, 3), 14)) + '</section>';
+  h += '<section class="sec"><div class="sh"><div><h2>Za tvoju <em>spavaću sobu</em></h2><p>Jastuci, posteljina i deke.</p></div><a class="more" href="#g-soba">Pogledaj sve (' + countIn(GR[0].cats) + ')' + ic('r', 'ic-s') + '</a></div>' + rail('r-soba', pick(GR[0].cats.slice(0, 3), 14)) + '</section>';
   h += '</div><div class="mq" aria-hidden="true"><div class="mq-t">' + [0, 1].map(() => '<span>Vruće cijene usred zime <i>❄</i> Dom koji te čeka <i>✦</i> Plaćanje pouzećem <i>✦</i> Dostava u cijeloj BiH <i>✦</i> 30 dana za povrat <i>✦</i> Bellora Club −10% <i>✦</i></span>').join('') + '</div></div><div class="wrap">';
-  h += '<section class="sec"><div class="sh"><div><h2>Kuhinja <em>za uživanje</em></h2><p>Šerpe, tave, noževi, čaše i servisi.</p></div><a class="more" href="#g-kuhinja">Pogledaj sve (' + countIn(GR[1].cats) + ')' + ic('r', 'ic-s') + '</a></div>' + rail('r-kuh', pick(['posudje', 'pribor', 'servis'], 14)) + '</section>';
+  h += '<section class="sec"><div class="sh"><div><h2>Kuhinja <em>za uživanje</em></h2><p>Zdjelice, kalupi, noževi i sjeckalice.</p></div><a class="more" href="#g-kuhinja">Pogledaj sve (' + countIn(GR[1].cats) + ')' + ic('r', 'ic-s') + '</a></div>' + rail('r-kuh', pick(['posudje', 'pribor', 'servis'], 14)) + '</section>';
   h += '<section class="sec duo">' +
-    '<a class="ban" href="#k-prekrivaci"><img loading="lazy" src="p/pr-47-svbez.webp?v=3" alt=""><div><span class="eyb">Prekrivači za sofu</span><h3>Nova sofa, <em>bez nove sofe</em></h3><span>Više boja i veličina, od ' + fmt(Math.min.apply(null, K.filter((p) => p.c === 'prekrivaci').map(minP).concat([999]))) + '</span></div></a>' +
-    '<a class="ban" href="#k-aparati"><img loading="lazy" src="p/kn-p185.webp?v=3" alt=""><div><span class="eyb">Kućanski aparati</span><h3>Pomoćnici <em>u kuhinji</em></h3><span>Blenderi, sokovnici, kuhala i friteze</span></div></a></section>';
-  h += '<section class="sec"><div class="sh"><div><h2>Mali <em>kućanski aparati</em></h2><p>Blenderi, sokovnici, kuhala, tosteri i više.</p></div><a class="more" href="#k-aparati">Pogledaj sve (' + countIn(['aparati']) + ')' + ic('r', 'ic-s') + '</a></div>' + rail('r-ap', pick(['aparati'], 14)) + '</section>';
-  h += '<section class="sec"><div class="sh"><div><h2>Čist i <em>uredan dom</em></h2><p>Mopovi, police i pokloni.</p></div><a class="more" href="#g-dom">Pogledaj sve' + ic('r', 'ic-s') + '</a></div>' + rail('r-dom', pick(['ciscenje', 'kupatilo', 'razno'], 14)) + '</section>';
+    '<a class="ban" href="#k-jorgani"><img loading="lazy" src="p/rj-047.webp?v=3" alt=""><div><span class="eyb">Deke</span><h3>Toplina <em>za cijelu zimu</em></h3><span>Od ' + fmt(Math.min.apply(null, K.filter((p) => p.c === 'jorgani').map(minP).concat([999]))) + '</span></div></a>' +
+    '<a class="ban" href="#k-aparati"><img loading="lazy" src="p/kn-p194.webp?v=3" alt=""><div><span class="eyb">Kućanski aparati</span><h3>Pomoćnici <em>u kući</em></h3><span>Praktični aparati za svaki dan</span></div></a></section>';
+  h += '<section class="sec"><div class="sh"><div><h2>Mali <em>kućanski aparati</em></h2><p>Praktični aparati za svaki dan.</p></div><a class="more" href="#k-aparati">Pogledaj sve (' + countIn(['aparati']) + ')' + ic('r', 'ic-s') + '</a></div>' + rail('r-ap', pick(['aparati'], 14)) + '</section>';
+  h += '<section class="sec"><div class="sh"><div><h2>Čist i <em>uredan dom</em></h2><p>Mopovi i sitnice koje olakšavaju dan.</p></div><a class="more" href="#g-dom">Pogledaj sve' + ic('r', 'ic-s') + '</a></div>' + rail('r-dom', pick(['ciscenje', 'kupatilo', 'razno'], 14)) + '</section>';
   h += '<section class="nl" id="klub"><div><span class="eyb">Bellora Club</span><h2 style="margin-top:12px">Postani član. <em>−10% na sve, uvijek.</em></h2><p>Učlanjenje je besplatno i traje minut. Dobiješ člansku karticu, popust od 10% na svaku narudžbu i prvi saznaš za akcije i nove proizvode.</p>' +
     '<ul class="nl-b"><li>' + ic('tag', 'ic-s') + '10% popusta na svaku narudžbu</li><li>' + ic('check', 'ic-s') + 'Digitalna članska kartica odmah</li><li>' + ic('heart', 'ic-s') + 'Posebne ponude samo za članove</li></ul></div>' +
     '<div class="nl-c">' + (member ? '<div><span>Tvoja članska kartica</span><b>' + esc(member.nr) + '</b></div><button class="btn btn-t" data-join>Prikaži karticu</button>' : '<div><span>Besplatno učlanjenje</span><b>−10%</b></div><button class="btn btn-t" data-join>Učlani se</button>') + '</div></section>';
@@ -718,7 +719,7 @@ function listing(title, sub, items, crumbs, chips) {
     '<div class="lp-h"><div><h1>' + title + '</h1><p>' + sub + '</p></div>' +
     (L.length > 1 ? '<div class="tools"><label for="sort">Sortiraj</label><select id="sort">' + Object.keys(SORTS).map((k) => '<option value="' + k + '"' + (k === listState.sort ? ' selected' : '') + '>' + SORTS[k] + '</option>').join('') + '</select></div>' : '') + '</div>' +
     (chips || '');
-  if (!L.length) h += '<div class="empty"><h3>Ništa nismo našli</h3><p>Probaj drugu riječ, npr. „jastuk“, „tava“ ili „mop“, ili izaberi kategoriju.</p><a class="btn btn-t" href="#sve">Pogledaj sve proizvode</a></div>';
+  if (!L.length) h += '<div class="empty"><h3>Ništa nismo našli</h3><p>Probaj drugu riječ, npr. „jastuk“, „deka“ ili „mop“, ili izaberi kategoriju.</p><a class="btn btn-t" href="#sve">Pogledaj sve proizvode</a></div>';
   else h += '<div class="grid">' + shown.map((p) => card(p)).join('') + '</div>' +
     '<div class="lmore"><span>Prikazano ' + shown.length + ' od ' + L.length + '</span>' + (shown.length < L.length ? '<button class="btn btn-k" data-more>Prikaži još proizvoda</button>' : '') + '</div>';
   return h + '</div>';
@@ -736,25 +737,25 @@ function route() {
   if (h.indexOf('k-') === 0 && CN[h.slice(2)]) {
     const c = h.slice(2), g = catOf(c); cur = 'k-' + c;
     const items = K.filter((p) => p.c === c);
-    html = listing(esc(CN[c]), items.length + ' proizvoda', items, [{ t: g.name, href: '#g-' + g.k }, { t: CN[c] }], chipsFor(g.cats, c, '#g-' + g.k, 'Sve: ' + g.name));
+    html = listing(esc(CN[c]), kolP(items.length), items, [{ t: g.name, href: '#g-' + g.k }, { t: CN[c] }], chipsFor(g.cats, c, '#g-' + g.k, 'Sve: ' + g.name));
   } else if (h.indexOf('g-') === 0 && GR.find((g) => g.k === h.slice(2))) {
     const g = GR.find((x) => x.k === h.slice(2)); cur = 'g-' + g.k;
     const items = K.filter((p) => g.cats.indexOf(p.c) > -1);
-    html = listing(esc(g.name), items.length + ' proizvoda', items, [{ t: g.name }], g.cats.length > 1 ? chipsFor(g.cats, '', '#g-' + g.k, 'Sve') : '');
+    html = listing(esc(g.name), kolP(items.length), items, [{ t: g.name }], g.cats.length > 1 ? chipsFor(g.cats, '', '#g-' + g.k, 'Sve') : '');
   } else if (h === 'sve') {
     cur = 'sve';
-    html = listing('Svi proizvodi', K.length + ' proizvoda za tvoj dom', K, [{ t: 'Svi proizvodi' }], chipsFor(Object.keys(CN), '', '#sve', 'Sve'));
+    html = listing('Svi proizvodi', kolP(K.length) + ' za tvoj dom', K, [{ t: 'Svi proizvodi' }], chipsFor(Object.keys(CN), '', '#sve', 'Sve'));
   } else if (h === 'najtrazenije') {
     cur = 'najtrazenije';
     html = listing('Najtraženije', 'Ono što kupci najčešće naručuju', TOP.map((i) => byId[i]).filter(Boolean), [{ t: 'Najtraženije' }]);
   } else if (h === 'lista-zelja') {
     const items = K.filter((p) => wish[p.id]);
-    html = listing('Lista želja', items.length ? items.length + ' sačuvanih proizvoda' : 'Klikni srce na proizvodu da ga sačuvaš ovdje.', items, [{ t: 'Lista želja' }]);
+    html = listing('Lista želja', items.length ? 'Sačuvano: ' + kolP(items.length) : 'Klikni srce na proizvodu da ga sačuvaš ovdje.', items, [{ t: 'Lista želja' }]);
   } else if (h.indexOf('trazi-') === 0) {
     const q = h.slice(6); const nq = norm(q).trim();
     const words = nq.split(/\s+/).filter(Boolean);
     const items = K.filter((p) => { const t = norm(p.n + ' ' + CN[p.c] + ' ' + p.v.map(VL).join(' ')); return words.every((w) => t.indexOf(w) > -1); });
-    html = listing('Rezultati za „' + esc(q) + '“', items.length + ' proizvoda', items, [{ t: 'Pretraga' }]);
+    html = listing('Rezultati za „' + esc(q) + '“', kolP(items.length), items, [{ t: 'Pretraga' }]);
     $('#q').value = q;
   } else if (h === 'privatnost') {
     html = '<div class="wrap lp"><nav class="crumb"><a href="#">Početna</a><span>›</span><span>Privatnost</span></nav><div class="lp-h"><div><h1>Privatnost i Bellora Club</h1></div></div>' +
@@ -840,7 +841,7 @@ function suggest() {
   const cats = Object.keys(CN).filter((c) => words.every((w) => norm(CN[c]).indexOf(w) > -1));
   box.innerHTML = (cats.map((c) => '<a href="#k-' + c + '"><img src="' + TILE[c] + '" alt=""><span class="n">Kategorija: ' + CN[c] + '</span></a>').join('') +
     res.slice(0, 7).map((p) => '<button data-qv="' + p.id + '"><img src="' + esc(p.v[0].i) + '" alt=""><span class="n">' + esc(p.n) + '</span><span class="p">' + (multi(p) ? 'od ' : '') + fmt(minP(p)) + '</span></button>').join('') ||
-    '<div class="sug-e">Nema rezultata za „' + esc(q) + '“. Probaj „jastuk“, „tava“ ili „mop“.</div>') +
+    '<div class="sug-e">Nema rezultata za „' + esc(q) + '“. Probaj „jastuk“, „deka“ ili „mop“.</div>') +
     (res.length > 7 ? '<a class="all" href="#trazi-' + encodeURIComponent(q) + '">Prikaži svih ' + res.length + ' rezultata</a>' : '');
   box.hidden = false;
 }
@@ -1091,6 +1092,8 @@ window.addEventListener('hashchange', () => { listState = { sort: 'pre', shown: 
 // ---------- boot ----------
 fetch('katalog.json').then((r) => r.json()).then((k) => {
   K = k; K.forEach((p) => { byId[p.id] = p; });
+  Object.keys(CN).forEach((c) => { if (!countIn([c])) delete CN[c]; });
+  for (let i = GR.length - 1; i >= 0; i--) { GR[i].cats = GR[i].cats.filter((c) => CN[c]); if (!GR[i].cats.length) GR.splice(i, 1); }
   Object.keys(cart).forEach((key) => { const pr = key.split(':'); if (pr[0] !== 'k' || !byId[pr[1]] || !byId[pr[1]].v[+pr[2]]) delete cart[key]; }); saveCart();
   buildNav(); updHeader(); route(); if (location.hash === '#zara-bubble' || location.hash === '#klub') setTimeout(() => { const z = document.getElementById(location.hash.slice(1)); if (z) z.scrollIntoView(); }, 100);
 }).catch(() => { $('#main').innerHTML = '<div class="wrap lp"><div class="empty"><h3>Katalog se nije učitao</h3><p>Provjeri internet vezu i osvježi stranicu.</p></div></div>'; });
