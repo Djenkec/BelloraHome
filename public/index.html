@@ -669,7 +669,7 @@ function home() {
     '<canvas class="snow" id="snow" aria-hidden="true"></canvas><div class="sl-n">' + SLIDES.map((s, i) => '<button data-slide="' + i + '" class="' + (i === 0 ? 'on' : '') + '" aria-label="Slajd ' + (i + 1) + '"></button>').join('') + '</div>' +
     '<div class="sl-a"><button data-sl="-1" aria-label="Prethodni">' + ic('l') + '</button><button data-sl="1" aria-label="Sljedeći">' + ic('r') + '</button></div></div>' +
     '<div class="side">' +
-    '<a class="pr pr-mop pr-zara" href="#zara-bubble"><div class="tx"><span class="tag">Novo u ponudi</span><h3>Deka ZARA BUBBLE</h3><p class="zp">200x200 · 4 boje · <b>69 KM</b></p><div class="sw"><i style="background:#e9dccb"></i><i style="background:#b9a0b8"></i><i style="background:#a9a9ad"></i><i style="background:#7a5a46"></i></div><span class="lnk">Pogledaj' + ic('r', 'ic-s') + '</span></div><img src="img/zb-produkt.webp" alt="Deka ZARA BUBBLE u četiri boje"></a>' +
+    '<a class="pr pr-mop pr-zara" href="#zara-bubble"><div class="tx"><span class="tag">Novo u ponudi</span><h3>Deka ZARA BUBBLE</h3><p class="zp">200x200 · 4 boje · <b>79 KM</b></p><div class="sw"><i style="background:#e9dccb"></i><i style="background:#b9a0b8"></i><i style="background:#a9a9ad"></i><i style="background:#7a5a46"></i></div><span class="lnk">Pogledaj' + ic('r', 'ic-s') + '</span></div><img src="img/zb-produkt.webp" alt="Deka ZARA BUBBLE u četiri boje"></a>' +
     '<div class="pr pr-code"><span class="deco"></span><span class="tag" style="background:#fff;color:var(--tera)">Bellora Club</span><h3>' + (member ? 'Tvoja kartica ' + esc(member.nr) : '−10% na sve, uvijek') + '</h3><span>' + (member ? 'Popust od 10% se sam računa u korpi.' : 'Učlani se besplatno i dobij člansku karticu.') + '</span><button class="code" data-join>' + (member ? 'Prikaži karticu' : 'Učlani se') + ' ' + ic('r', 'ic-s') + '</button></div>' +
     '</div></section>';
   // usp
@@ -682,7 +682,7 @@ function home() {
   h += '<section class="zb" id="zara-bubble"><div class="zb-tx"><span class="eyb">Novo · Zimska kolekcija</span><h2>Deka <em>ZARA BUBBLE</em></h2>' +
     '<p>Gusto, mekano krzno s mramornim šarama koje grije kao zagrljaj. Lijepo stoji na krevetu, kauču i fotelji, a savršena je i kao poklon za praznike.</p>' +
     '<ul class="zb-c"><li><i style="background:#e9dccb"></i>Bež karamel</li><li><i style="background:#b9a0b8"></i>Lila</li><li><i style="background:#a9a9ad"></i>Siva</li><li><i style="background:#7a5a46"></i>Čokolada</li></ul>' +
-    '<div class="zb-a"><div class="zb-p"><b>69 KM</b><span>200x200 cm · 4 boje</span></div><button class="btn btn-t" data-qv="219">' + ic('cart', 'ic-s') + 'Naruči odmah</button><span>Plaćanje pouzećem · dostava širom BiH</span></div></div>' +
+    '<div class="zb-a"><div class="zb-p"><b>79 KM</b><span>200x200 cm · 4 boje</span></div><button class="btn btn-t" data-qv="219">' + ic('cart', 'ic-s') + 'Naruči odmah</button><span>Plaćanje pouzećem · dostava širom BiH</span></div></div>' +
     '<div class="zb-g"><figure class="zb-big"><img loading="lazy" src="img/zb-produkt.webp" alt="Deka ZARA BUBBLE u četiri boje"><figcaption>Sve četiri boje</figcaption></figure>' +
     [['zb-krevet', 'Na krevetu'], ['zb-kauc', 'Na kauču'], ['zb-fotelja', 'U fotelji'], ['zb-detalj', 'Izbliza']].map((x) => '<figure><img loading="lazy" src="img/' + x[0] + '.webp" alt="Deka ZARA BUBBLE: ' + x[1].toLowerCase() + '"><figcaption>' + x[1] + '</figcaption></figure>').join('') +
     '</div></section>';
@@ -1090,7 +1090,7 @@ $('#allcBtn').addEventListener('click', () => { const m = $('#mega'); m.hidden =
 window.addEventListener('hashchange', () => { listState = { sort: 'pre', shown: 20 }; closeMega(); $('#sug').hidden = true; if (ov === 'menu') closeOv(); route(); if (location.hash === '#zara-bubble' || location.hash === '#klub') { const z = document.getElementById(location.hash.slice(1)); if (z) z.scrollIntoView({ behavior: 'smooth' }); } else scrollTo(0, 0); });
 
 // ---------- boot ----------
-fetch('katalog.json?v=20261223', { cache: 'no-cache' }).then((r) => r.json()).then((k) => {
+fetch('katalog.json?v=20261223b', { cache: 'no-cache' }).then((r) => r.json()).then((k) => {
   K = k; K.forEach((p) => { byId[p.id] = p; });
   Object.keys(CN).forEach((c) => { if (!countIn([c])) delete CN[c]; });
   for (let i = GR.length - 1; i >= 0; i--) { GR[i].cats = GR[i].cats.filter((c) => CN[c]); if (!GR[i].cats.length) GR.splice(i, 1); }
